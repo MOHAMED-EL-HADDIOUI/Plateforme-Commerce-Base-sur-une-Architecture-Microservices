@@ -37,8 +37,8 @@ services:
       - "8080:8080"
     environment:
       - SPRING_DATASOURCE_URL=jdbc:mysql://mysql-db:3306/microservice
-      - SPRING_DATASOURCE_USERNAME=root
-      - SPRING_DATASOURCE_PASSWORD=12345
+      - SPRING_DATASOURCE_USERNAME=${DB_USER:?Set DB_USER in .env}
+      - SPRING_DATASOURCE_PASSWORD=${DB_PASSWORD:?Set DB_PASSWORD in .env}
       - EUREKA_CLIENT_SERVICE_DEFAULT_ZONE=http://eureka-server:8761/eureka/
       - CONFIG_SERVER_URL=http://config-server:8084
       - REDIS_HOST=redis
@@ -61,8 +61,8 @@ services:
       - "8082:8080"
     environment:
       - SPRING_DATASOURCE_URL=jdbc:mysql://mysql-db:3306/microservice
-      - SPRING_DATASOURCE_USERNAME=root
-      - SPRING_DATASOURCE_PASSWORD=12345
+      - SPRING_DATASOURCE_USERNAME=${DB_USER:?Set DB_USER in .env}
+      - SPRING_DATASOURCE_PASSWORD=${DB_PASSWORD:?Set DB_PASSWORD in .env}
       - RABBITMQ_HOST=rabbitmq
       - ZIPKIN_URL=http://zipkin:9411/api/v2/spans
       - EUREKA_CLIENT_SERVICE_DEFAULT_ZONE=http://eureka-server:8761/eureka/
@@ -88,8 +88,8 @@ services:
       - "8081:8080"
     environment:
       - SPRING_DATASOURCE_URL=jdbc:mysql://mysql-db:3306/microservice
-      - SPRING_DATASOURCE_USERNAME=root
-      - SPRING_DATASOURCE_PASSWORD=12345
+      - SPRING_DATASOURCE_USERNAME=${DB_USER:?Set DB_USER in .env}
+      - SPRING_DATASOURCE_PASSWORD=${DB_PASSWORD:?Set DB_PASSWORD in .env}
       - ZIPKIN_URL=http://zipkin:9411/api/v2/spans
       - EUREKA_CLIENT_SERVICE_DEFAULT_ZONE=http://eureka-server:8761/eureka/
       - CONFIG_SERVER_URL=http://config-server:8084
@@ -113,8 +113,8 @@ services:
       - "8086:8080"
     environment:
       - SPRING_DATASOURCE_URL=jdbc:mysql://mysql-db:3306/microservice
-      - SPRING_DATASOURCE_USERNAME=root
-      - SPRING_DATASOURCE_PASSWORD=12345
+      - SPRING_DATASOURCE_USERNAME=${DB_USER:?Set DB_USER in .env}
+      - SPRING_DATASOURCE_PASSWORD=${DB_PASSWORD:?Set DB_PASSWORD in .env}
       - ZIPKIN_URL=http://zipkin:9411/api/v2/spans
       - EUREKA_CLIENT_SERVICE_DEFAULT_ZONE=http://eureka-server:8761/eureka/
       - CONFIG_SERVER_URL=http://config-server:8084
@@ -163,8 +163,8 @@ services:
       - "8087:8080"
     environment:
       - SPRING_DATASOURCE_URL=jdbc:mysql://mysql-db:3306/microservice
-      - SPRING_DATASOURCE_USERNAME=root
-      - SPRING_DATASOURCE_PASSWORD=12345
+      - SPRING_DATASOURCE_USERNAME=${DB_USER:?Set DB_USER in .env}
+      - SPRING_DATASOURCE_PASSWORD=${DB_PASSWORD:?Set DB_PASSWORD in .env}
       - ZIPKIN_URL=http://zipkin:9411/api/v2/spans
       - EUREKA_CLIENT_SERVICE_DEFAULT_ZONE=http://eureka-server:8761/eureka/
       - CONFIG_SERVER_URL=http://config-server:8084
@@ -192,8 +192,10 @@ services:
   mysql-db:
     image: mysql:8
     environment:
-      MYSQL_ROOT_PASSWORD: 12345
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
       MYSQL_DATABASE: microservice
+      MYSQL_USER: ${DB_USER:?Set DB_USER in .env}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
     ports:
       - "3306:3306"
     networks:
