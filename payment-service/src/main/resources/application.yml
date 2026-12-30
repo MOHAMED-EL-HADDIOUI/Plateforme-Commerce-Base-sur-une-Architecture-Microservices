@@ -17,8 +17,8 @@ spring:
 
   rabbitmq:
     host: localhost
-    username: guest
-    password: guest
+    username: ${RABBITMQ_USERNAME}
+    password: ${RABBITMQ_PASSWORD}
     port: 5672
 
 rabbit:
