@@ -10,13 +10,13 @@ spring:
 
     # Configuration Redis
     redis:
-      host: ${RABBITMQ_HOST:localhost}
+      host: ${REDIS_HOST:localhost}
       port: 6379
   cache:
     type: redis
 
   rabbitmq:
-    host: localhost
+    host: ${RABBITMQ_HOST:localhost}
     username: ${RABBITMQ_USERNAME}
     password: ${RABBITMQ_PASSWORD}
     port: ${RABBITMQ_PORT:5672}
