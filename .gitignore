@@ -1,0 +1,8 @@
+# Local environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Java / build output
+**/target/
+*.log
