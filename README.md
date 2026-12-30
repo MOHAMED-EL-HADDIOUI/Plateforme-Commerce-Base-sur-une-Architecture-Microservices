@@ -102,3 +102,14 @@ Je suis ravi de partager mon dernier projet sur GitHub - notre application e-com
 * POST /api/v1/cargos : Crée une nouvelle expédition.
 * GET /api/v1/cargos/all : Récupère la liste de toutes les expéditions.
 * GET /api/v1/cargos/{cargoId} : Récupère une expédition par ID
+
+## Configuration locale sécurisée
+
+Avant de lancer les conteneurs, copiez `.env.example` vers `.env` et définissez des mots de passe uniques pour `MYSQL_ROOT_PASSWORD` et `DB_PASSWORD` :
+
+```bash
+cp .env.example .env
+docker compose up --build
+```
+
+Le fichier `.env` est ignoré par Git. Ne publiez jamais ses valeurs réelles. Les microservices utilisent le compte applicatif `DB_USER`, pas le compte administrateur MySQL.
