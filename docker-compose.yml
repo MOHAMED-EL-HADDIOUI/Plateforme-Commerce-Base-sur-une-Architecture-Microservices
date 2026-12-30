@@ -64,6 +64,8 @@ services:
       - SPRING_DATASOURCE_USERNAME=${DB_USER:?Set DB_USER in .env}
       - SPRING_DATASOURCE_PASSWORD=${DB_PASSWORD:?Set DB_PASSWORD in .env}
       - RABBITMQ_HOST=rabbitmq
+      - RABBITMQ_USERNAME=${RABBITMQ_USERNAME:?Set RABBITMQ_USERNAME in .env}
+      - RABBITMQ_PASSWORD=${RABBITMQ_PASSWORD:?Set RABBITMQ_PASSWORD in .env}
       - ZIPKIN_URL=http://zipkin:9411/api/v2/spans
       - EUREKA_CLIENT_SERVICE_DEFAULT_ZONE=http://eureka-server:8761/eureka/
       - CONFIG_SERVER_URL=http://config-server:8084
@@ -182,6 +184,9 @@ services:
   # RabbitMQ
   rabbitmq:
     image: rabbitmq:management
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USERNAME:?Set RABBITMQ_USERNAME in .env}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?Set RABBITMQ_PASSWORD in .env}
     ports:
       - "5672:5672"
       - "15672:15672"
