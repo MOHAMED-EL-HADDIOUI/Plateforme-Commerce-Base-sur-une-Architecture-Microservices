@@ -5,7 +5,7 @@ services:
   api-gateway:
     image: api-gateway
     ports:
-      - "8083:8083"
+      - "127.0.0.1:8083:8083"
     depends_on:
       - config-server
       - eureka-server
@@ -16,7 +16,7 @@ services:
   config-server:
     image: config-server
     ports:
-      - "8084:8084"
+      - "127.0.0.1:8084:8084"
     networks:
       - microservice-network
 
@@ -24,7 +24,7 @@ services:
   eureka-server:
     image: service-registry
     ports:
-      - "8761:8761"
+      - "127.0.0.1:8761:8761"
     networks:
       - microservice-network
 
@@ -34,7 +34,7 @@ services:
       context: ./product-service
       dockerfile: Dockerfile
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
     environment:
       - SPRING_DATASOURCE_URL=jdbc:mysql://mysql-db:3306/microservice
       - SPRING_DATASOURCE_USERNAME=${DB_USER:?Set DB_USER in .env}
@@ -58,7 +58,7 @@ services:
       context: ./inventory-service
       dockerfile: Dockerfile
     ports:
-      - "8082:8080"
+      - "127.0.0.1:8082:8080"
     environment:
       - SPRING_DATASOURCE_URL=jdbc:mysql://mysql-db:3306/microservice
       - SPRING_DATASOURCE_USERNAME=${DB_USER:?Set DB_USER in .env}
@@ -87,7 +87,7 @@ services:
       context: ./order-service
       dockerfile: Dockerfile
     ports:
-      - "8081:8080"
+      - "127.0.0.1:8081:8080"
     environment:
       - SPRING_DATASOURCE_URL=jdbc:mysql://mysql-db:3306/microservice
       - SPRING_DATASOURCE_USERNAME=${DB_USER:?Set DB_USER in .env}
@@ -112,7 +112,7 @@ services:
       context: ./customer-service
       dockerfile: Dockerfile
     ports:
-      - "8086:8080"
+      - "127.0.0.1:8086:8080"
     environment:
       - SPRING_DATASOURCE_URL=jdbc:mysql://mysql-db:3306/microservice
       - SPRING_DATASOURCE_USERNAME=${DB_USER:?Set DB_USER in .env}
@@ -137,7 +137,7 @@ services:
       context: ./payment-service
       dockerfile: Dockerfile
     ports:
-      - "8085:8080"
+      - "127.0.0.1:8085:8080"
     environment:
       - SPRING_DATA_MONGODB_URI=mongodb://mongo-db:27017/payment-service
       - RABBITMQ_HOST=rabbitmq
@@ -162,7 +162,7 @@ services:
       context: ./cargo-service
       dockerfile: Dockerfile
     ports:
-      - "8087:8080"
+      - "127.0.0.1:8087:8080"
     environment:
       - SPRING_DATASOURCE_URL=jdbc:mysql://mysql-db:3306/microservice
       - SPRING_DATASOURCE_USERNAME=${DB_USER:?Set DB_USER in .env}
@@ -188,8 +188,8 @@ services:
       RABBITMQ_DEFAULT_USER: ${RABBITMQ_USERNAME:?Set RABBITMQ_USERNAME in .env}
       RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?Set RABBITMQ_PASSWORD in .env}
     ports:
-      - "5672:5672"
-      - "15672:15672"
+      - "127.0.0.1:5672:5672"
+      - "127.0.0.1:15672:15672"
     networks:
       - microservice-network
 
@@ -202,7 +202,7 @@ services:
       MYSQL_USER: ${DB_USER:?Set DB_USER in .env}
       MYSQL_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
     ports:
-      - "3306:3306"
+      - "127.0.0.1:3306:3306"
     networks:
       - microservice-network
 
@@ -210,7 +210,7 @@ services:
   mongo-db:
     image: mongo:4.4
     ports:
-      - "27017:27017"
+      - "127.0.0.1:27017:27017"
     networks:
       - microservice-network
 
@@ -218,7 +218,7 @@ services:
   redis:
     image: redis:6
     ports:
-      - "6379:6379"
+      - "127.0.0.1:6379:6379"
     networks:
       - microservice-network
 
@@ -226,7 +226,7 @@ services:
   zipkin:
     image: openzipkin/zipkin
     ports:
-      - "9411:9411"
+      - "127.0.0.1:9411:9411"
     networks:
       - microservice-network
 
